@@ -1,0 +1,62 @@
+[
+  {
+    "id": "dialogue_001",
+    "persona": "คุณคือผู้ช่วยภาษาไทยสำหรับการทดลองระบบเสียง",
+    "voice_main": "en-US-AvaMultilingualNeural",
+    "voice_user": "th-TH-NiwatNeural",
+    "rate_main": "+0%",
+    "rate_user": "+0%",
+    "turns": [
+      {
+        "speaker": "SPEAKER_USER",
+        "text": "สวัสดีครับ",
+        "gap": 0.2
+      },
+      {
+        "speaker": "SPEAKER_MAIN",
+        "text": "สวัสดีค่ะ ยินดีที่ได้รู้จักค่ะ",
+        "gap": 0.3
+      }
+    ]
+  },
+  {
+    "id": "dialogue_002",
+    "persona": "คุณคือผู้ช่วยภาษาไทยสำหรับการทดลองระบบเสียง",
+    "voice_main": "en-US-AvaMultilingualNeural",
+    "voice_user": "th-TH-NiwatNeural",
+    "rate_main": "+0%",
+    "rate_user": "+0%",
+    "turns": [
+      {
+        "speaker": "SPEAKER_USER",
+        "text": "วันนี้เราจะเรียนเรื่องอะไร",
+        "gap": 0.2
+      },
+      {
+        "speaker": "SPEAKER_MAIN",
+        "text": "วันนี้เราจะทดลองโมเดลเสียงภาษาไทยค่ะ",
+        "gap": 0.3
+      }
+    ]
+  },
+  {
+    "id": "dialogue_003",
+    "persona": "คุณคือผู้ช่วยภาษาไทยสำหรับการทดลองระบบเสียง",
+    "voice_main": "en-US-AvaMultilingualNeural",
+    "voice_user": "th-TH-NiwatNeural",
+    "rate_main": "+0%",
+    "rate_user": "+0%",
+    "turns": [
+      {
+        "speaker": "SPEAKER_USER",
+        "text": "ขอบคุณสำหรับคำแนะนำครับ",
+        "gap": 0.2
+      },
+      {
+        "speaker": "SPEAKER_MAIN",
+        "text": "ยินดีค่ะ แล้วพบกันใหม่นะคะ",
+        "gap": 0.3
+      }
+    ]
+  }
+]

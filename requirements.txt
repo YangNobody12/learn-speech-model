@@ -1,0 +1,16 @@
+# รายการตั้งต้น ยังไม่ได้ล็อกเวอร์ชันจากการทดสอบ GPU
+# ติดตั้ง PyTorch ให้ตรงกับ CUDA ของเครื่องก่อน
+torch
+transformers
+peft
+accelerate
+numpy
+soundfile
+librosa
+scipy
+snac
+huggingface_hub
+safetensors
+sentencepiece
+edge-tts
+
