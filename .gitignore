@@ -29,7 +29,7 @@ __pycache__/
 *.tar
 *.gz
 *.log
-data/
+/data/
 runs/
 outputs/
 checkpoints/

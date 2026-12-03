@@ -27,7 +27,7 @@ import torch
 from snac import SNAC
 
 SR = 24000
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[2] / "thai_speechgpt_dataset"
 SRC_STEREO_DIR = ROOT.parent / "thai_duplex_dataset" / "data_stereo"
 WAV_DIR = ROOT / "wavs"
 

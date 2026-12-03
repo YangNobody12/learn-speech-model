@@ -39,20 +39,37 @@ python tools/check_source.py
 
 ## ไฟล์สำคัญ
 
+แยกสคริปต์ตามโมเดลและหน้าที่ โดยรันคำสั่งจากโฟลเดอร์หลักของ repository:
+
+```text
+learn-speech-model/
+├── scripts/
+│   ├── moshi/             # ฝึก เตรียม cache และประเมิน Moshi-style ทุกรุ่น
+│   ├── speechgpt/         # ฝึก SpeechGPT-style รุ่นเริ่มต้นและรุ่นแบ่ง validation
+│   └── data/              # สร้างเสียง stereo และแปลงเป็นข้อมูล SpeechGPT
+├── thai_duplex_dataset/   # บทสนทนาตัวอย่างและข้อมูล stereo ที่สร้างขึ้น
+├── thai_speechgpt_dataset/ # ข้อมูล SpeechGPT ที่สร้างขึ้นเมื่อรันสคริปต์
+├── docs/                  # คู่มือภาษาไทย
+└── tools/                 # เครื่องมือตรวจซอร์สโค้ด
+```
+
+สคริปต์สร้างข้อมูลเขียนผลลงโฟลเดอร์ข้อมูลด้านบนเสมอ แม้เรียกจากไดเรกทอรีอื่น ส่วนโฟลเดอร์ `thai_speechgpt_dataset/` จะถูกสร้างเมื่อรันตัวแปลงข้อมูลครั้งแรก ไฟล์ข้อมูลที่สร้างขึ้นถูกละเว้นจาก Git ตาม `.gitignore`
+
 | ไฟล์ | หน้าที่ |
 | --- | --- |
-| `train_qwen_moshi_vast.py` | รุ่นเริ่มต้น Qwen + Mimi + Depformer สำหรับชุดข้อมูลขนาดเล็ก |
-| `train_qwen_moshi_500_vast.py` | รุ่นทดลองชุดข้อมูล stereo ขนาดใหญ่ขึ้น มี validation |
-| `train_qwen_moshi_v2_vast.py` | รุ่นต่อยอดของการทดลอง Qwen-Moshi |
-| `train_qwen_moshi_v3_vast.py` | รุ่นสองภาษา ใช้ cache และฝึกสองช่วง |
-| `prepare_bilingual_tokens_v3.py` | เตรียม cache สำหรับรุ่น v3 |
-| `train_qwen25_omni_moshi_vast.py` | รุ่นผสม Qwen2.5-Omni กับน้ำหนัก Depformer ของ Moshi |
-| `prepare_omni3b_moshi_cache.py` | เตรียม Mimi codes, audio embeddings และน้ำหนัก Depformer |
-| `eval_omni3b_moshi_vast.py` | ประเมิน checkpoint ของรุ่น Omni จาก validation cache |
-| `train_speechgpt_vast.py` | รุ่นเริ่มต้น Qwen + SNAC + LoRA |
-| `train_speechgpt_500_vast.py` | สร้างงานฝึกจาก stereo โดยแบ่ง train/validation ตามบทสนทนา |
-| `thai_duplex_dataset/` | สคริปต์สร้างเสียงและตัวอย่างบทสนทนาสังเคราะห์ |
-| `thai_speechgpt_dataset/` | สคริปต์แปลงเสียงเป็นข้อมูลฝึก SpeechGPT-style |
+| `scripts/moshi/train_qwen_moshi_vast.py` | รุ่นเริ่มต้น Qwen + Mimi + Depformer สำหรับชุดข้อมูลขนาดเล็ก |
+| `scripts/moshi/train_qwen_moshi_500_vast.py` | รุ่นทดลองชุดข้อมูล stereo ขนาดใหญ่ขึ้น มี validation |
+| `scripts/moshi/train_qwen_moshi_v2_vast.py` | รุ่นต่อยอดของการทดลอง Qwen-Moshi |
+| `scripts/moshi/train_qwen_moshi_v3_vast.py` | รุ่นสองภาษา ใช้ cache และฝึกสองช่วง |
+| `scripts/moshi/prepare_bilingual_tokens_v3.py` | เตรียม cache สำหรับรุ่น v3 |
+| `scripts/moshi/train_qwen25_omni_moshi_vast.py` | รุ่นผสม Qwen2.5-Omni กับน้ำหนัก Depformer ของ Moshi |
+| `scripts/moshi/prepare_omni3b_moshi_cache.py` | เตรียม Mimi codes, audio embeddings และน้ำหนัก Depformer |
+| `scripts/moshi/eval_omni3b_moshi_vast.py` | ประเมิน checkpoint ของรุ่น Omni จาก validation cache |
+| `scripts/speechgpt/train_speechgpt_vast.py` | รุ่นเริ่มต้น Qwen + SNAC + LoRA |
+| `scripts/speechgpt/train_speechgpt_500_vast.py` | สร้างงานฝึกจาก stereo โดยแบ่ง train/validation ตามบทสนทนา |
+| `scripts/data/` | สคริปต์สร้างเสียงและแปลงข้อมูลสำหรับทั้งสองแนวทาง |
+| `thai_duplex_dataset/` | ตัวอย่างบทสนทนาและข้อมูลเสียงที่สร้างขึ้น |
+| `thai_speechgpt_dataset/` | ข้อมูลฝึกและเสียงที่สร้างสำหรับ SpeechGPT-style |
 
 ชื่อไฟล์ที่มี `500` เป็นชื่อรุ่นการทดลองเดิม ไม่ได้หมายความว่า repository นี้มีข้อมูล 500 บทสนทนา มีเพียงตัวอย่างข้อความสังเคราะห์ 3 บทสนทนาให้เริ่มสร้างข้อมูลเอง
 

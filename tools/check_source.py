@@ -18,6 +18,9 @@ for dialogue in dialogues:
         assert turn["speaker"] in {"SPEAKER_MAIN", "SPEAKER_USER"}
         assert turn["text"] and turn["gap"] >= 0
 for path in root.rglob("*.md"):
+    # ตรวจตำแหน่งคำสั่งในคู่มือหลังแยกโฟลเดอร์สคริปต์
+    for script in re.findall(r"\bpython(?:3)?\s+((?:scripts|tools)/[\w/.-]+\.py)", path.read_text(encoding="utf-8")):
+        assert (root / script).is_file(), (path, script)
     for target in re.findall(r"\]\(([^)]+)\)", path.read_text(encoding="utf-8")):
         if not target.startswith(("http://", "https://", "#")):
             assert (path.parent / target.split("#", 1)[0]).exists(), (path, target)

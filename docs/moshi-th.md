@@ -11,12 +11,12 @@ Mimi แปลงเสียงเป็นรหัสหลาย codebooks �
 สร้างเสียงจากตัวอย่าง 3 บทสนทนาด้วย Edge-TTS ซึ่งต้องใช้อินเทอร์เน็ต แล้วบีบอัดโดยรักษาโฟลเดอร์ `thai_duplex_dataset` ไว้ใน ZIP:
 
 ```bash
-python thai_duplex_dataset/build_dataset.py
+python scripts/data/build_duplex_dataset.py
 python -m zipfile -c /tmp/thai_duplex_dataset.zip thai_duplex_dataset
 WORK_DIR="$PWD/runs/moshi-toy" \
 DATASET_ZIP=/tmp/thai_duplex_dataset.zip \
 NUM_EPOCHS=1 \
-python train_qwen_moshi_vast.py
+python scripts/moshi/train_qwen_moshi_vast.py
 ```
 
 หนึ่ง epoch มีไว้ตรวจเส้นทางการทำงาน ไม่คาดหวังเสียงพูดที่มีคุณภาพจากข้อมูลเพียง 3 บทสนทนา รุ่นเริ่มต้นมีการสร้างเสียงจากข้อมูลที่ใช้ฝึก จึงใช้วัดความสามารถกับข้อมูลใหม่ไม่ได้ ผลอยู่ใน `runs/moshi-toy/outputs/`
@@ -30,21 +30,21 @@ python -m zipfile -c /tmp/data_stereo.zip thai_duplex_dataset/data_stereo
 WORK_DIR="$PWD/runs/moshi-v2" \
 DATASET_ZIP=/tmp/data_stereo.zip \
 VAL_COUNT=1 NUM_EPOCHS=1 BATCH_SIZE=1 \
-python train_qwen_moshi_v2_vast.py
+python scripts/moshi/train_qwen_moshi_v2_vast.py
 ```
 
 ## รุ่น v3 สองภาษา
 
-ต้องเตรียม repository ชุดข้อมูลภาษาไทยที่โครงสร้างตรงกับฟังก์ชันโหลดข้อมูลใน `prepare_bilingual_tokens_v3.py` โครงสร้างเฉพาะนี้ไม่ใช่ตัวอย่าง 3 บทสนทนาด้านบน สคริปต์ยังโหลดชุดภาษาอังกฤษและอาจใช้พื้นที่กับเวลามาก ค่า `TARGET_EN_SPOKENWOZ_HOURS=0` ข้ามเป้าหมาย SpokenWOZ แต่ไม่ได้ปิดการโหลดแหล่งภาษาอังกฤษอื่น
+ต้องเตรียม repository ชุดข้อมูลภาษาไทยที่โครงสร้างตรงกับฟังก์ชันโหลดข้อมูลใน `scripts/moshi/prepare_bilingual_tokens_v3.py` โครงสร้างเฉพาะนี้ไม่ใช่ตัวอย่าง 3 บทสนทนาด้านบน สคริปต์ยังโหลดชุดภาษาอังกฤษและอาจใช้พื้นที่กับเวลามาก ค่า `TARGET_EN_SPOKENWOZ_HOURS=0` ข้ามเป้าหมาย SpokenWOZ แต่ไม่ได้ปิดการโหลดแหล่งภาษาอังกฤษอื่น
 
 ```bash
 # แทนค่าด้วย repository ที่คุณมีสิทธิ์และจัดโครงสร้างตรงกับ loader
 export TH_REPO_ID="YOUR_ACCOUNT/YOUR_THAI_DATASET"
 # หากเป็นชุดข้อมูล private ให้กำหนด HF_TOKEN ใน environment ของเครื่องเอง
-WORK_DIR="$PWD/runs/v3-data" python prepare_bilingual_tokens_v3.py
+WORK_DIR="$PWD/runs/v3-data" python scripts/moshi/prepare_bilingual_tokens_v3.py
 DATA_DIR="$PWD/runs/v3-data" OUTPUT_DIR="$PWD/runs/v3-output" \
 STAGE1_EPOCHS=1 STAGE2_EPOCHS=1 SAMPLES_PER_EPOCH=12 \
-BATCH_SIZE=1 GRAD_ACCUM=1 python train_qwen_moshi_v3_vast.py
+BATCH_SIZE=1 GRAD_ACCUM=1 python scripts/moshi/train_qwen_moshi_v3_vast.py
 ```
 
 ## รุ่น Qwen2.5-Omni + Moshi Depformer
@@ -53,12 +53,12 @@ BATCH_SIZE=1 GRAD_ACCUM=1 python train_qwen_moshi_v3_vast.py
 
 ```bash
 export TH_REPO_ID="YOUR_ACCOUNT/YOUR_THAI_DATASET"
-WORK_DIR="$PWD/runs/omni-data" python prepare_omni3b_moshi_cache.py
+WORK_DIR="$PWD/runs/omni-data" python scripts/moshi/prepare_omni3b_moshi_cache.py
 DATA_DIR="$PWD/runs/omni-data" OUTPUT_DIR="$PWD/runs/omni-output" \
 STAGE_A_EPOCHS=1 STAGE_B_EPOCHS=1 SAMPLES_PER_EPOCH=8 \
-BATCH_SIZE=1 GRAD_ACCUM=1 python train_qwen25_omni_moshi_vast.py
+BATCH_SIZE=1 GRAD_ACCUM=1 python scripts/moshi/train_qwen25_omni_moshi_vast.py
 DATA_DIR="$PWD/runs/omni-data" OUTPUT_DIR="$PWD/runs/omni-output" \
-python eval_omni3b_moshi_vast.py
+python scripts/moshi/eval_omni3b_moshi_vast.py
 ```
 
 เครื่องมือประเมินอ่าน `best_stageB_thai.pt` และ `meta_val.pt` พร้อมไฟล์ mmap จากการฝึกและเตรียมข้อมูลชุดเดียวกัน ต้องใช้ค่ารูปแบบโมเดลและ `LORA_RANK` ให้ตรงกัน การตั้งจำนวนตัวอย่างน้อยมีไว้ตรวจการทำงานของโค้ด ไม่ใช่การประเมินคุณภาพเต็มรูปแบบ

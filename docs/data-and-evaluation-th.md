@@ -2,7 +2,7 @@
 
 ## ข้อมูลทดลองที่ให้มา
 
-`thai_duplex_dataset/dialogues.json` มีข้อความสังเคราะห์ 3 บทสนทนา สคริปต์ `build_dataset.py` ใช้ Edge-TTS สร้างเสียงและเวลาโดยประมาณ ต้องเข้าถึงบริการผ่านเครือข่ายได้ ชื่อเสียงหรือบริการอาจเปลี่ยนแปลง ควรตรวจรายชื่อเสียงหากสังเคราะห์ไม่ได้:
+`thai_duplex_dataset/dialogues.json` มีข้อความสังเคราะห์ 3 บทสนทนา สคริปต์ `scripts/data/build_duplex_dataset.py` ใช้ Edge-TTS สร้างเสียงและเวลาโดยประมาณ ต้องเข้าถึงบริการผ่านเครือข่ายได้ ชื่อเสียงหรือบริการอาจเปลี่ยนแปลง ควรตรวจรายชื่อเสียงหากสังเคราะห์ไม่ได้:
 
 ```bash
 edge-tts --list-voices
@@ -16,8 +16,8 @@ WAV ใช้ 24,000 Hz สองช่อง โดยซ้ายเป็น 
 
 | สคริปต์ | รายการภายใน ZIP |
 | --- | --- |
-| `train_qwen_moshi_vast.py` | `thai_duplex_dataset/data_stereo/dialogue_*.wav` และ JSON คู่กัน |
-| `train_speechgpt_vast.py` | `thai_speechgpt_dataset/speechgpt_train.json` และ `wavs/` |
+| `scripts/moshi/train_qwen_moshi_vast.py` | `thai_duplex_dataset/data_stereo/dialogue_*.wav` และ JSON คู่กัน |
+| `scripts/speechgpt/train_speechgpt_vast.py` | `thai_speechgpt_dataset/speechgpt_train.json` และ `wavs/` |
 | รุ่น `500` และ Moshi v2 | `data_stereo/dialogue_*.wav` และ JSON คู่กัน |
 
 ใช้คำสั่งบีบอัดในคู่มือเพื่อให้ได้โฟลเดอร์ระดับบนสุดถูกต้อง และใช้เฉพาะ ZIP กับ checkpoint ที่คุณเชื่อถือ สคริปต์เดิมมีการแตก ZIP และโหลด PyTorch checkpoint ที่อาจมี Python object

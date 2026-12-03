@@ -28,7 +28,7 @@ import numpy as np
 import soundfile as sf
 
 SR = 24000  # Moshi / Mimi / PersonaPlex native sample rate
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[2] / "thai_duplex_dataset"
 DATA_DIR = ROOT / "data_stereo"
 VOICE_PROMPT_DIR = ROOT / "voice_prompts"
 
